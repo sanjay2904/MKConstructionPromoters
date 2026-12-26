@@ -798,17 +798,158 @@
       color: var(--ink);
     }
 
-    /* Gallery Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+    /* Project Showcase Slideshow */
+    #works {
+      padding: 80px 0;
+    }
+
+    #works .section-head-row {
+      margin-bottom: 28px;
+    }
+
+    .carousel-shell {
+      position: relative;
       transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
     }
 
+    .carousel-shell.switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      transition: transform 0.72s var(--ease-spring);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 calc((100% - 32px) / 3);
+      min-width: 0;
+    }
+
+    .carousel-slide .project-card {
+      width: 100%;
+      border-radius: 16px;
+    }
+
+    .carousel-slide .project-media {
+      aspect-ratio: 4 / 3;
+      border-radius: 0;
+      border: none;
+    }
+
+    .carousel-slide .project-media::after {
+      inset: 10px;
+      border-radius: 10px;
+    }
+
+    .carousel-slide .placeholder-content {
+      padding: 16px;
+      gap: 8px;
+    }
+
+    .carousel-slide .placeholder-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+    }
+
+    .carousel-slide .placeholder-label {
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+
+    .carousel-slide .placeholder-meta {
+      font-size: 11px;
+    }
+
+    .carousel-slide .gallery-caption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+    }
+
+    .carousel-controls {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+      border: none;
+      padding: 0;
+      transition: width 0.32s var(--ease-spring), background 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--ink);
+    }
+
+    .carousel-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      transition: background 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .carousel-btn:hover {
+      background: #ebebef;
+      transform: scale(1.04);
+    }
+
+    .carousel-btn.play-toggle {
+      width: auto;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      gap: 5px;
+    }
+
     @media (max-width: 960px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .carousel-slide {
+        flex: 0 0 calc((100% - 16px) / 2);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .carousel-slide {
+        flex: 0 0 100%;
       }
     }
 
@@ -1595,15 +1736,14 @@
             <div class="eyebrow">Selected Works</div>
             <h2 class="section-title">Project Showcase.</h2>
             <p class="section-subtitle">
-              Browse photos by category or click any image to view it larger.
+              Slides continuously across all categories — select a tab to jump directly or click any image to expand.
             </p>
           </div>
 
           <div class="segmented-wrap">
             <div class="segmented" id="worksFilter" role="tablist" aria-label="Filter projects by category">
               <div class="segmented-pill" id="filterPill"></div>
-              <button class="seg-btn active" role="tab" aria-selected="true" data-filter="all">All</button>
-              <button class="seg-btn" role="tab" aria-selected="false" data-filter="residential">Residential</button>
+              <button class="seg-btn active" role="tab" aria-selected="true" data-filter="residential">Residential</button>
               <button class="seg-btn" role="tab" aria-selected="false" data-filter="commercial">Commercial</button>
               <button class="seg-btn" role="tab" aria-selected="false" data-filter="structural">Structural</button>
               <button class="seg-btn" role="tab" aria-selected="false" data-filter="renovation">Renovation</button>
@@ -1611,7 +1751,19 @@
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid"></div>
+        <div class="carousel-shell" id="carouselShell">
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="projectsGrid"></div>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Slide navigation"></div>
+            <div class="carousel-arrows">
+              <button type="button" class="carousel-btn play-toggle" id="carouselPlayBtn" aria-label="Pause slideshow">Pause</button>
+              <button type="button" class="carousel-btn" id="carouselPrevBtn" aria-label="Previous slide">‹</button>
+              <button type="button" class="carousel-btn" id="carouselNextBtn" aria-label="Next slide">›</button>
+            </div>
+          </div>
+        </div>
         <p class="template-note">Project showcase placeholders — replace with completed photography across each category.</p>
       </div>
     </section>
@@ -1789,7 +1941,7 @@
                 </div>
               </div>
               <div style="margin-top: 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-                <button type="submit" class="btn-primary">Send Enquiry</button>
+                <button type="submit" class="btn-primary">Send Inquiry</button>
                 <span style="font-size:12px; color:var(--ink-tertiary);">Template preview — connect email/WhatsApp handler next.</span>
               </div>
               <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
@@ -1869,15 +2021,22 @@
   <script>
     (function () {
       const GALLERY = [
-        { id: "g1", category: "residential", categoryLabel: "Residential", label: "Residential Elevation", meta: "4:3 photo placeholder", tone: "tone-warm" },
-        { id: "g2", category: "residential", categoryLabel: "Residential", label: "Living & Interior", meta: "4:3 photo placeholder", tone: "tone-warm" },
-        { id: "g3", category: "residential", categoryLabel: "Residential", label: "Duplex Facade", meta: "4:3 photo placeholder", tone: "tone-stone" },
-        { id: "g4", category: "commercial", categoryLabel: "Commercial", label: "Commercial Frontage", meta: "4:3 photo placeholder", tone: "tone-cool" },
-        { id: "g5", category: "commercial", categoryLabel: "Commercial", label: "Office / Retail Bay", meta: "4:3 photo placeholder", tone: "tone-cool" },
-        { id: "g6", category: "structural", categoryLabel: "Structural", label: "RCC Column & Slab Frame", meta: "4:3 photo placeholder", tone: "tone-stone" },
-        { id: "g7", category: "structural", categoryLabel: "Structural", label: "Foundation & Footing", meta: "4:3 photo placeholder", tone: "tone-stone" },
-        { id: "g8", category: "renovation", categoryLabel: "Renovation", label: "Exterior Refresh", meta: "4:3 photo placeholder", tone: "tone-warm" },
-        { id: "g9", category: "renovation", categoryLabel: "Renovation", label: "Extension & Staircase", meta: "4:3 photo placeholder", tone: "tone-cool" }
+        { id: "r1", category: "residential", categoryLabel: "Residential", label: "Modern Villa Exterior", meta: "4:3 photo placeholder", tone: "tone-warm" },
+        { id: "r2", category: "residential", categoryLabel: "Residential", label: "Living & Daylight Hall", meta: "4:3 photo placeholder", tone: "tone-warm" },
+        { id: "r3", category: "residential", categoryLabel: "Residential", label: "Duplex Elevation", meta: "4:3 photo placeholder", tone: "tone-stone" },
+        { id: "r4", category: "residential", categoryLabel: "Residential", label: "Courtyard & Terrace", meta: "4:3 photo placeholder", tone: "tone-warm" },
+        { id: "c1", category: "commercial", categoryLabel: "Commercial", label: "Commercial Frontage", meta: "4:3 photo placeholder", tone: "tone-cool" },
+        { id: "c2", category: "commercial", categoryLabel: "Commercial", label: "Retail Floor Bay", meta: "4:3 photo placeholder", tone: "tone-cool" },
+        { id: "c3", category: "commercial", categoryLabel: "Commercial", label: "Office Lobby & Stair", meta: "4:3 photo placeholder", tone: "tone-stone" },
+        { id: "c4", category: "commercial", categoryLabel: "Commercial", label: "Parking & Circulation", meta: "4:3 photo placeholder", tone: "tone-cool" },
+        { id: "s1", category: "structural", categoryLabel: "Structural", label: "RCC Column & Beam Grid", meta: "4:3 photo placeholder", tone: "tone-stone" },
+        { id: "s2", category: "structural", categoryLabel: "Structural", label: "Foundation & Footing", meta: "4:3 photo placeholder", tone: "tone-stone" },
+        { id: "s3", category: "structural", categoryLabel: "Structural", label: "Slab Reinforcement", meta: "4:3 photo placeholder", tone: "tone-cool" },
+        { id: "s4", category: "structural", categoryLabel: "Structural", label: "Structural Frame View", meta: "4:3 photo placeholder", tone: "tone-stone" },
+        { id: "v1", category: "renovation", categoryLabel: "Renovation", label: "Exterior Facade Refresh", meta: "4:3 photo placeholder", tone: "tone-warm" },
+        { id: "v2", category: "renovation", categoryLabel: "Renovation", label: "Vertical Extension", meta: "4:3 photo placeholder", tone: "tone-cool" },
+        { id: "v3", category: "renovation", categoryLabel: "Renovation", label: "Staircase Remodel", meta: "4:3 photo placeholder", tone: "tone-stone" },
+        { id: "v4", category: "renovation", categoryLabel: "Renovation", label: "Interior Modernization", meta: "4:3 photo placeholder", tone: "tone-warm" }
       ];
 
       const EXPERTISE = {
@@ -1958,7 +2117,7 @@
       const modalCategory = document.getElementById("modalCategory");
       const modalTitle = document.getElementById("modalTitle");
 
-      let activeFilter = "all";
+      let activeFilter = "residential";
       let activeExp = "residential";
       let currentProject = null;
       let toastTimer = null;
@@ -2025,54 +2184,192 @@
 
       // Render projects
       function getFilteredGallery() {
-        return activeFilter === "all" ? GALLERY : GALLERY.filter((item) => item.category === activeFilter);
+        return GALLERY;
+      }
+
+      const carouselShell = document.getElementById("carouselShell");
+      const carouselViewport = document.getElementById("carouselViewport");
+      const carouselDots = document.getElementById("carouselDots");
+      const carouselPrevBtn = document.getElementById("carouselPrevBtn");
+      const carouselNextBtn = document.getElementById("carouselNextBtn");
+      const carouselPlayBtn = document.getElementById("carouselPlayBtn");
+
+      let slideIndex = 0;
+      let autoSlideTimer = null;
+      let isPlaying = true;
+      let isHoverPaused = false;
+
+      function getVisibleCount() {
+        const w = window.innerWidth;
+        if (w <= 640) return 1;
+        if (w <= 960) return 2;
+        return 3;
+      }
+
+      function getMaxSlideIndex(total) {
+        return Math.max(0, total - getVisibleCount());
+      }
+
+      function syncActiveCategoryTab(cat) {
+        if (!cat || cat === activeFilter) return;
+        activeFilter = cat;
+        let activeBtn = null;
+        filterBtns.forEach((b) => {
+          const isAct = b.dataset.filter === cat;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-selected", String(isAct));
+          if (isAct) activeBtn = b;
+        });
+        if (activeBtn) positionPill(activeBtn);
+      }
+
+      function updateCarouselPosition() {
+        const slides = Array.from(projectsGrid.querySelectorAll(".carousel-slide"));
+        if (!slides.length) {
+          projectsGrid.style.transform = "translateX(0px)";
+          return;
+        }
+        const maxIdx = getMaxSlideIndex(slides.length);
+        if (slideIndex > maxIdx) slideIndex = 0;
+        if (slideIndex < 0) slideIndex = maxIdx;
+        const firstSlide = slides[0];
+        const gap = 16;
+        const step = firstSlide.getBoundingClientRect().width + gap;
+        projectsGrid.style.transform = `translate3d(${-(slideIndex * step)}px, 0, 0)`;
+
+        carouselDots.querySelectorAll(".carousel-dot").forEach((dot, i) => {
+          const active = i === slideIndex;
+          dot.classList.toggle("active", active);
+          dot.setAttribute("aria-selected", String(active));
+        });
+
+        const currentItem = GALLERY[slideIndex];
+        if (currentItem) syncActiveCategoryTab(currentItem.category);
+      }
+
+      function renderCarouselDots(total) {
+        const dotCount = getMaxSlideIndex(total) + 1;
+        carouselDots.innerHTML = Array.from({ length: dotCount }, (_, i) => `
+          <button type="button" class="carousel-dot ${i === slideIndex ? "active" : ""}" data-dot="${i}" role="tab" aria-selected="${i === slideIndex}" aria-label="Go to slide ${i + 1}"></button>
+        `).join("");
+        carouselDots.querySelectorAll(".carousel-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            slideIndex = Number(dot.dataset.dot);
+            updateCarouselPosition();
+            restartAutoSlide();
+          });
+        });
+      }
+
+      function stepCarousel(delta) {
+        const items = getFilteredGallery();
+        const maxIdx = getMaxSlideIndex(items.length);
+        if (maxIdx <= 0) {
+          slideIndex = 0;
+        } else {
+          slideIndex = slideIndex + delta;
+          if (slideIndex > maxIdx) slideIndex = 0;
+          if (slideIndex < 0) slideIndex = maxIdx;
+        }
+        updateCarouselPosition();
+      }
+
+      function stopAutoSlide() {
+        if (autoSlideTimer) {
+          clearInterval(autoSlideTimer);
+          autoSlideTimer = null;
+        }
+      }
+
+      function startAutoSlide() {
+        stopAutoSlide();
+        if (!isPlaying || isHoverPaused || modal.classList.contains("open")) return;
+        const items = getFilteredGallery();
+        if (getMaxSlideIndex(items.length) <= 0) return;
+        autoSlideTimer = setInterval(() => {
+          stepCarousel(1);
+        }, 2800);
+      }
+
+      function restartAutoSlide() {
+        stopAutoSlide();
+        startAutoSlide();
       }
 
       function renderProjects(filter) {
-        const items = filter === "all" ? GALLERY : GALLERY.filter((p) => p.category === filter);
+        const items = GALLERY;
+        slideIndex = 0;
         projectsGrid.innerHTML = items.map((p) => `
-          <button type="button" class="project-card" data-gallery-id="${p.id}" aria-label="View ${p.label}">
-            <div class="media-frame project-media ${p.tone}">
-              <div class="placeholder-content">
-                <div class="placeholder-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <path d="M21 15l-5-5L5 21"></path>
-                  </svg>
+          <div class="carousel-slide">
+            <button type="button" class="project-card" data-gallery-id="${p.id}" aria-label="View ${p.label}">
+              <div class="media-frame project-media ${p.tone}">
+                <div class="placeholder-content">
+                  <div class="placeholder-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <path d="M21 15l-5-5L5 21"></path>
+                    </svg>
+                  </div>
+                  <div class="placeholder-label">${p.label}</div>
+                  <div class="placeholder-meta">${p.meta}</div>
                 </div>
-                <div class="placeholder-label">${p.label}</div>
-                <div class="placeholder-meta">${p.meta}</div>
               </div>
-            </div>
-            <div class="gallery-caption">
-              <span>${p.categoryLabel}</span>
-              <span>View ›</span>
-            </div>
-          </button>
+              <div class="gallery-caption">
+                <span>${p.categoryLabel}</span>
+                <span>Expand ›</span>
+              </div>
+            </button>
+          </div>
         `).join("");
 
         projectsGrid.querySelectorAll(".project-card").forEach((card) => {
           card.addEventListener("click", () => openProjectModal(card.dataset.galleryId));
         });
+
+        renderCarouselDots(items.length);
+        requestAnimationFrame(updateCarouselPosition);
+        restartAutoSlide();
       }
+
+      carouselPrevBtn.addEventListener("click", () => {
+        stepCarousel(-1);
+        restartAutoSlide();
+      });
+
+      carouselNextBtn.addEventListener("click", () => {
+        stepCarousel(1);
+        restartAutoSlide();
+      });
+
+      carouselPlayBtn.addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        carouselPlayBtn.textContent = isPlaying ? "Pause" : "Play";
+        carouselPlayBtn.setAttribute("aria-label", isPlaying ? "Pause slideshow" : "Play slideshow");
+        if (isPlaying) startAutoSlide();
+        else stopAutoSlide();
+      });
+
+      carouselViewport.addEventListener("mouseenter", () => {
+        isHoverPaused = true;
+        stopAutoSlide();
+      });
+
+      carouselViewport.addEventListener("mouseleave", () => {
+        isHoverPaused = false;
+        startAutoSlide();
+      });
 
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           const next = btn.dataset.filter;
-          if (next === activeFilter) return;
-          activeFilter = next;
-          filterBtns.forEach((b) => {
-            const isAct = b === btn;
-            b.classList.toggle("active", isAct);
-            b.setAttribute("aria-selected", String(isAct));
-          });
-          positionPill(btn);
-          projectsGrid.classList.add("switching");
-          setTimeout(() => {
-            renderProjects(next);
-            requestAnimationFrame(() => projectsGrid.classList.remove("switching"));
-          }, 190);
+          const targetIdx = GALLERY.findIndex((item) => item.category === next);
+          if (targetIdx < 0) return;
+          const maxIdx = getMaxSlideIndex(GALLERY.length);
+          slideIndex = Math.min(targetIdx, maxIdx);
+          syncActiveCategoryTab(next);
+          updateCarouselPosition();
+          restartAutoSlide();
         });
       });
 
@@ -2141,6 +2438,7 @@
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        stopAutoSlide();
       }
 
       function stepLightbox(delta) {
@@ -2154,6 +2452,7 @@
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        startAutoSlide();
       }
 
       modalPrevBtn.addEventListener("click", () => stepLightbox(-1));
@@ -2361,12 +2660,14 @@
         const actNav = document.querySelector("#navLinks a.active");
         positionPill(actFilter);
         positionExpIndicator(actExp);
+        renderCarouselDots(getFilteredGallery().length);
+        updateCarouselPosition();
         if (actNav) positionNavUnderline(actNav);
         else navUnderline.style.opacity = "0";
       });
 
       // Initialize
-      renderProjects("all");
+      renderProjects("residential");
       renderExpertise("residential");
       requestAnimationFrame(() => {
         positionPill(filterBtns[0]);
