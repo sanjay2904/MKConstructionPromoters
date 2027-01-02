@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MK Construction & Promoters — Rtn. Er. M. Muthukumar</title>
   <meta name="description" content="MK Construction & Promoters. Led by Rtn. Er. M. Muthukumar, Consulting Civil Engineer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -31,7 +34,7 @@
       --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
       --nav-height: 62px;
       --max-w: 1120px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     *, *::before, *::after {
@@ -512,7 +515,7 @@
     .section-title {
       font-size: clamp(32px, 4.4vw, 52px);
       font-weight: 600;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.02em;
       line-height: 1.07;
       color: var(--ink);
     }
@@ -569,7 +572,7 @@
     .hero-title {
       font-size: clamp(42px, 7vw, 80px);
       font-weight: 600;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.014em;
       line-height: 1.03;
       max-width: 880px;
       margin: 0 auto;
@@ -778,7 +781,7 @@
       gap: 2px;
       font-size: clamp(32px, 3.8vw, 44px);
       font-weight: 600;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.024em;
       line-height: 1;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
@@ -793,7 +796,7 @@
     .fact-location {
       font-size: clamp(20px, 2.2vw, 26px);
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.014em;
       line-height: 1.2;
       color: var(--ink);
     }
@@ -801,7 +804,7 @@
     .fact-value {
       font-size: clamp(24px, 2.8vw, 32px);
       font-weight: 600;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.018em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
     }
@@ -1109,7 +1112,7 @@
     .project-title {
       font-size: 22px;
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.014em;
       color: var(--ink);
     }
 
@@ -1209,7 +1212,7 @@
     .exp-panel-title {
       font-size: clamp(24px, 3vw, 34px);
       font-weight: 600;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.018em;
       line-height: 1.15;
       margin-bottom: 14px;
     }
@@ -1355,7 +1358,7 @@
     .about-name {
       font-size: clamp(26px, 3.2vw, 38px);
       font-weight: 600;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.02em;
       line-height: 1.12;
       margin-bottom: 6px;
     }
@@ -1747,8 +1750,29 @@
     }
 
     .modal-gallery {
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      max-height: 68vh;
+    }
+
+    .modal-gallery.media-frame {
       aspect-ratio: 16 / 9;
-      margin-bottom: 14px;
+    }
+
+    .modal-gallery img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
     }
 
     .modal-thumbs {
@@ -1864,6 +1888,458 @@
         padding: 22px;
       }
     }
+
+    /* Intuitiveness & Scannability Enhancements */
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .fact-sub {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-top: 2px;
+    }
+
+    .carousel-slide .gallery-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+
+    .gallery-caption-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .gallery-caption-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .gallery-caption-cat {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--brand-dark);
+      background: var(--brand-tint);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .gallery-caption-action {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover .gallery-caption-action {
+      color: var(--brand);
+      transform: translateX(2px);
+    }
+
+    .carousel-counter {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .carousel-meta-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exp-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .exp-tab svg {
+      width: 15px;
+      height: 15px;
+      opacity: 0.72;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .exp-tab.active svg,
+    .exp-tab:hover svg {
+      opacity: 1;
+      color: var(--brand);
+    }
+
+    .exp-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand);
+      transition: gap 0.2s ease, opacity 0.2s ease;
+    }
+
+    .exp-cta-link:hover {
+      gap: 10px;
+      opacity: 0.85;
+    }
+
+    /* Elevated Architectural 4-Stage Process Timeline */
+    .process-timeline {
+      margin-top: 56px;
+      position: relative;
+    }
+
+    .process-track-line {
+      position: absolute;
+      top: 28px;
+      left: calc(12.5% + 12px);
+      right: calc(12.5% + 12px);
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(198, 80, 68, 0.45) 0%,
+        rgba(198, 80, 68, 0.7) 50%,
+        rgba(48, 52, 63, 0.35) 100%
+      );
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .process-grid {
+      margin-top: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .process-node {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid rgba(198, 80, 68, 0.38);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px var(--bg-subtle), 0 8px 20px rgba(48, 52, 63, 0.06);
+      margin-bottom: 18px;
+      transition: transform 0.35s var(--ease-out), background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-node svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .process-step:hover .process-node {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 0 0 8px rgba(198, 80, 68, 0.14), 0 12px 24px rgba(198, 80, 68, 0.24);
+    }
+
+    .process-card {
+      width: 100%;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-top: 3px solid rgba(48, 52, 63, 0.14);
+      border-radius: 18px;
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(17, 17, 19, 0.03);
+      transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .process-step:hover .process-card {
+      transform: translateY(-4px);
+      border-color: rgba(198, 80, 68, 0.28);
+      border-top-color: var(--brand);
+      box-shadow: 0 16px 34px rgba(48, 52, 63, 0.08);
+    }
+
+    .process-watermark {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: rgba(48, 52, 63, 0.055);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .process-step:hover .process-watermark {
+      color: rgba(198, 80, 68, 0.12);
+    }
+
+    .process-step-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .process-card .process-title {
+      font-size: 18.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--brand-navy);
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-card .process-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--brand-navy);
+      background: var(--bg-subtle);
+      border: 1px solid rgba(48, 52, 63, 0.08);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .process-step:hover .process-tag {
+      background: var(--brand-tint);
+      border-color: rgba(198, 80, 68, 0.24);
+      color: var(--brand-dark);
+    }
+
+    @media (max-width: 960px) {
+      .process-track-line {
+        display: none;
+      }
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .process-timeline {
+        margin-top: 40px;
+      }
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .process-step {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 14px;
+        position: relative;
+      }
+      .process-step:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        left: 23px;
+        top: 52px;
+        bottom: -18px;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(198, 80, 68, 0.45), rgba(48, 52, 63, 0.14));
+      }
+      .process-node {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        margin-bottom: 0;
+        box-shadow: 0 0 0 4px var(--bg-subtle);
+      }
+      .process-node svg {
+        width: 20px;
+        height: 20px;
+      }
+      .process-card {
+        padding: 20px 18px 18px;
+      }
+    }
+
+    /* About quick-glance highlights */
+    .about-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .about-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-navy);
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .about-pill strong {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .detail-link {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .detail-link:hover {
+      color: var(--brand);
+    }
+
+    /* Contact card quick action buttons */
+    .contact-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .contact-card-value a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-card-value a:hover {
+      color: var(--brand);
+    }
+
+    /* Subtle mobile drawer CTA */
+    .mobile-drawer-cta {
+      margin-top: 8px;
+      text-align: center;
+      justify-content: center;
+      background: var(--brand-navy) !important;
+      color: #fff !important;
+      border-radius: var(--radius-pill);
+      padding: 12px 20px !important;
+      font-weight: 600;
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      color: var(--brand-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out), border-color 0.2s ease, color 0.2s ease;
+      z-index: 60;
+      cursor: pointer;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .contact-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .contact-card-actions {
+        width: 100%;
+      }
+      .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 38px;
+        height: 38px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1953,6 +2429,7 @@
     <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
+    <a href="#contact" class="mobile-drawer-cta">Enquire Now</a>
   </div>
 
   <main id="top">
@@ -2004,7 +2481,7 @@
             <div class="eyebrow">Works</div>
             <h2 class="section-title">Our Construction <span class="accent">Projects.</span></h2>
             <p class="section-subtitle">
-              Built with precision, quality, and trust — 60+ homes across Thanjavur.
+              Built with precision, quality, and trust — 65+ projects across Thanjavur.
             </p>
           </div>
 
@@ -2024,7 +2501,10 @@
             <div class="carousel-track" id="projectsGrid"></div>
           </div>
           <div class="carousel-controls">
-            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Slide navigation"></div>
+            <div class="carousel-meta-group">
+              <span class="carousel-counter" id="carouselCounter" aria-live="polite">1 / 16</span>
+              <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Slide navigation"></div>
+            </div>
             <div class="carousel-arrows">
               <button type="button" class="carousel-btn play-toggle" id="carouselPlayBtn" aria-label="Pause slideshow">Pause</button>
               <button type="button" class="carousel-btn" id="carouselPrevBtn" aria-label="Previous slide">‹</button>
@@ -2046,10 +2526,22 @@
 
         <div class="exp-tabs-wrap reveal reveal-delay-1">
           <div class="exp-tabs" id="expTabs" role="tablist" aria-label="Our services">
-            <button class="exp-tab active" role="tab" aria-selected="true" data-exp="residential">Residential Builds</button>
-            <button class="exp-tab" role="tab" aria-selected="false" data-exp="commercial">Commercial Spaces</button>
-            <button class="exp-tab" role="tab" aria-selected="false" data-exp="structural">Structural Engineering</button>
-            <button class="exp-tab" role="tab" aria-selected="false" data-exp="turnkey">Planning & Approvals</button>
+            <button class="exp-tab active" role="tab" aria-selected="true" data-exp="residential">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
+              <span>Residential Builds</span>
+            </button>
+            <button class="exp-tab" role="tab" aria-selected="false" data-exp="commercial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"></path></svg>
+              <span>Commercial Spaces</span>
+            </button>
+            <button class="exp-tab" role="tab" aria-selected="false" data-exp="structural">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"></path><path d="M9 21v-7h6v7"></path></svg>
+              <span>Structural Engineering</span>
+            </button>
+            <button class="exp-tab" role="tab" aria-selected="false" data-exp="turnkey">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg>
+              <span>Planning &amp; Approvals</span>
+            </button>
             <span class="exp-indicator" id="expIndicator"></span>
           </div>
         </div>
@@ -2069,26 +2561,88 @@
           </p>
         </div>
 
-        <div class="process-grid">
-          <div class="process-card reveal">
-            <div class="process-num">01</div>
-            <div class="process-title">Consultation</div>
-            <p class="process-desc">Site evaluation, requirement brief, soil considerations, and realistic timeline planning in Thanjavur.</p>
-          </div>
-          <div class="process-card reveal reveal-delay-1">
-            <div class="process-num">02</div>
-            <div class="process-title">Design & Approval</div>
-            <p class="process-desc">Architectural layouts, structural calculations, BOQ estimates, and local authority documentation.</p>
-          </div>
-          <div class="process-card reveal reveal-delay-2">
-            <div class="process-num">03</div>
-            <div class="process-title">Construction</div>
-            <p class="process-desc">Stage-by-stage site supervision, material quality checks, and transparent milestone updates.</p>
-          </div>
-          <div class="process-card reveal reveal-delay-3">
-            <div class="process-num">04</div>
-            <div class="process-title">Handover</div>
-            <p class="process-desc">Finishing inspection, snag resolution, as-built documentation, and clean completion handover.</p>
+        <div class="process-timeline">
+          <div class="process-track-line" aria-hidden="true"></div>
+          <div class="process-grid">
+            <div class="process-step reveal">
+              <div class="process-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="process-card">
+                <span class="process-watermark" aria-hidden="true">01</span>
+                <div class="process-step-label">Stage 01</div>
+                <div class="process-title">Consultation</div>
+                <p class="process-desc">Site evaluation, requirement brief, soil considerations, and realistic timeline planning in Thanjavur.</p>
+                <div class="process-tags">
+                  <span class="process-tag">Site visit</span>
+                  <span class="process-tag">Timeline</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step reveal reveal-delay-1">
+              <div class="process-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </div>
+              <div class="process-card">
+                <span class="process-watermark" aria-hidden="true">02</span>
+                <div class="process-step-label">Stage 02</div>
+                <div class="process-title">Design &amp; Approval</div>
+                <p class="process-desc">Architectural layouts, structural calculations, BOQ estimates, and local authority documentation.</p>
+                <div class="process-tags">
+                  <span class="process-tag">Layouts &amp; BOQ</span>
+                  <span class="process-tag">Approvals</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step reveal reveal-delay-2">
+              <div class="process-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="1"></rect>
+                  <path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"></path>
+                </svg>
+              </div>
+              <div class="process-card">
+                <span class="process-watermark" aria-hidden="true">03</span>
+                <div class="process-step-label">Stage 03</div>
+                <div class="process-title">Construction</div>
+                <p class="process-desc">Stage-by-stage site supervision, material quality checks, and transparent milestone updates.</p>
+                <div class="process-tags">
+                  <span class="process-tag">Supervision</span>
+                  <span class="process-tag">Quality checks</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="process-step reveal reveal-delay-3">
+              <div class="process-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8" cy="15" r="4"></circle>
+                  <path d="M10.85 12.15 19 4"></path>
+                  <path d="m18 5 2 2"></path>
+                  <path d="m15 8 2 2"></path>
+                </svg>
+              </div>
+              <div class="process-card">
+                <span class="process-watermark" aria-hidden="true">04</span>
+                <div class="process-step-label">Stage 04</div>
+                <div class="process-title">Handover</div>
+                <p class="process-desc">Finishing inspection, snag resolution, as-built documentation, and clean completion handover.</p>
+                <div class="process-tags">
+                  <span class="process-tag">Inspection</span>
+                  <span class="process-tag">Final keys</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2108,6 +2662,11 @@
               <div class="eyebrow" style="margin-bottom: 6px;">Consulting Civil Engineer</div>
               <h2 class="about-name">Rtn. Er. M. Muthukumar</h2>
               <p class="about-role"><span class="accent">MK Construction &amp; Promoters</span></p>
+              <div class="about-highlights">
+                <span class="about-pill"><strong>27+ yrs</strong> Experience</span>
+                <span class="about-pill"><strong>65+</strong> Projects</span>
+                <span class="about-pill">End-to-End Execution</span>
+              </div>
               <p class="about-bio">
                 A highly accomplished Civil Engineer and Construction Entrepreneur with 27+ years of proven leadership in the construction industry. Driving strategic project leadership and end-to-end execution across planning, design, engineering, and construction, with a strong track record of delivering projects to the highest standards of quality, precision, and excellence. Recognized for decisive leadership, execution excellence, and lasting contributions to the engineering and construction industry.
               </p>
@@ -2125,7 +2684,7 @@
             </div>
             <div>
               <div class="detail-label"><span class="accent">Phone</span></div>
-              <div class="detail-value">+91-9443448976</div>
+              <div class="detail-value"><a class="detail-link" href="tel:+919443448976">+91-9443448976</a></div>
             </div>
 
           </div>
@@ -2197,17 +2756,23 @@
             <div class="contact-card">
               <div>
                 <div class="contact-card-label"><span class="accent">Phone</span></div>
-                <div class="contact-card-value">+91-9443448976</div>
+                <div class="contact-card-value"><a href="tel:+919443448976">+91-9443448976</a></div>
               </div>
-              <button type="button" class="btn-secondary" id="copyPhoneBtn">Copy</button>
+              <div class="contact-card-actions">
+                <a class="btn-secondary" href="tel:+919443448976">Call</a>
+                <button type="button" class="btn-secondary" id="copyPhoneBtn">Copy</button>
+              </div>
             </div>
 
             <div class="contact-card">
               <div>
                 <div class="contact-card-label"><span class="accent">Email</span></div>
-                <div class="contact-card-value">ermuthukumar@gmail.com</div>
+                <div class="contact-card-value"><a href="mailto:ermuthukumar@gmail.com">ermuthukumar@gmail.com</a></div>
               </div>
-              <button type="button" class="btn-secondary" id="copyEmailBtn">Copy</button>
+              <div class="contact-card-actions">
+                <a class="btn-secondary" href="mailto:ermuthukumar@gmail.com">Email</a>
+                <button type="button" class="btn-secondary" id="copyEmailBtn">Copy</button>
+              </div>
             </div>
 
             <div class="contact-card">
@@ -2254,7 +2819,7 @@
               </div>
               <div style="margin-top: 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
                 <button type="submit" class="btn-primary">Send Enquiry</button>
-                <span style="font-size:12px; color:var(--ink-tertiary);">Template preview — connect email/WhatsApp handler next.</span>
+                <span style="font-size:12px; color:var(--ink-tertiary);">Direct response from Thanjavur office.</span>
               </div>
               <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
@@ -2327,6 +2892,10 @@
       </div>
     </div>
   </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg>
+  </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2555,6 +3124,8 @@
           dot.setAttribute("aria-selected", String(active));
         });
 
+        const counterEl = document.getElementById("carouselCounter");
+        if (counterEl) counterEl.textContent = `${slideIndex + 1} / ${slides.length}`;
         const currentItem = GALLERY[slideIndex];
         if (currentItem) syncActiveCategoryTab(currentItem.category);
       }
@@ -2623,8 +3194,14 @@
                     </div>`}
               </div>
               <div class="gallery-caption">
-                <span>${p.categoryLabel}</span>
-                <span>Expand ›</span>
+                <div class="gallery-caption-main">
+                  <span class="gallery-caption-title">${p.label}</span>
+                  <span class="gallery-caption-cat">${p.categoryLabel}</span>
+                </div>
+                <span class="gallery-caption-action">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                  View
+                </span>
               </div>
             </button>
           </div>
@@ -2688,6 +3265,7 @@
           <div>
             <h3 class="exp-panel-title">${d.title}</h3>
             <p class="exp-panel-text" style="margin-bottom:0;">${d.text}</p>
+            <a href="#contact" class="exp-cta-link" data-preselect-exp="${key}">Enquire about this service ›</a>
           </div>
           <div>
             <ul class="exp-list">
@@ -2734,7 +3312,7 @@
         modalTitle.textContent = item.label;
         modalGallery.className = item.image ? "modal-gallery" : "media-frame modal-gallery " + item.tone;
         modalGallery.innerHTML = item.image
-          ? `<img src="${item.image}" alt="${item.label}" style="width:100%; height:100%; object-fit:cover; display:block;" />`
+          ? `<img src="${item.image}" alt="${item.label}" />`
           : `<div class="placeholder-content"><div class="placeholder-label">${item.label}</div></div>`;
       }
 
@@ -3002,6 +3580,35 @@
         if (actNav) positionNavUnderline(actNav);
         else navUnderline.style.opacity = "0";
       });
+
+      // Service panel CTA pre-selects the matching project type in Contact form
+      const EXP_TO_SELECT = {
+        residential: "Residential Build",
+        commercial: "Commercial Space",
+        structural: "Structural Engineering",
+        turnkey: "Consultation / Approval"
+      };
+      expPanel.addEventListener("click", (e) => {
+        const link = e.target.closest("[data-preselect-exp]");
+        if (!link) return;
+        const val = EXP_TO_SELECT[link.dataset.preselectExp];
+        const sel = document.getElementById("inType");
+        if (sel && val) {
+          sel.value = val;
+          showToast("Selected: " + val);
+        }
+      });
+
+      // Back to top visibility & smooth scroll
+      const backToTop = document.getElementById("backToTop");
+      if (backToTop) {
+        window.addEventListener("scroll", () => {
+          backToTop.classList.toggle("visible", window.scrollY > 480);
+        }, { passive: true });
+        backToTop.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
 
       // Initialize
       renderProjects("residential");
